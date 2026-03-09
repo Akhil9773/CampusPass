@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+{% block title %}Scan QR — CampusPass{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="text-center mb-4 fade-in-up">
+      <div style="font-size:3.5rem;filter:drop-shadow(0 0 30px rgba(124,58,237,0.5))">📷</div>
+      <h2 class="section-title mt-2">Scan QR Ticket</h2>
+      <p style="color:#9ca3af">Enter the ticket ID or scan a QR code to check in an attendee</p>
+    </div>
+
+    <div class="card mb-4 fade-in-up delay-1">
+      <div class="card-header py-3">
+        <i class="bi bi-qr-code-scan me-2 text-accent"></i>Ticket Verification
+      </div>
+      <div class="card-body p-4">
+        <form method="post" action="/scan">
+          <div class="mb-4">
+            <label class="form-label"><i class="bi bi-upc me-1"></i>Ticket ID</label>
+            <div class="input-group">
+              <span class="input-group-text" style="background:rgba(255,255,255,0.05);border-color:var(--dark-border);color:#9ca3af;">
+                <i class="bi bi-ticket-perforated"></i>
+              </span>
+              <input
+                type="text"
+                name="ticket_id"
+                class="form-control"
+                placeholder="Paste ticket UUID here..."
+                autofocus
+                style="border-left:none;"
+              >
+            </div>
+            <div class="form-text" style="color:#6b7280;">Ticket IDs look like: 550e8400-e29b-41d4-a716-446655440000</div>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="bi bi-search me-2"></i>Verify & Check In
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if result %}
+    <div class="fade-in-up">
+      {% if result.valid %}
+      <div class="scan-result-box" style="background:rgba(16,185,129,0.12);border:2px solid #10b981;border-radius:16px;">
+        <div class="text-center mb-3">
+          <div style="font-size:3rem;">✅</div>
+        </div>
+        <h5 class="text-center" style="color:#6ee7b7;font-family:'Syne',sans-serif;">Check-In Successful!</h5>
+        <p class="text-center mb-3" style="color:#a7f3d0;">{{ result.message }}</p>
+        <div style="background:rgba(16,185,129,0.1);border-radius:10px;padding:1rem;">
+          <div class="d-flex justify-content-between mb-2">
+            <span style="color:#9ca3af;font-size:0.875rem;">Email:</span>
+            <span style="color:#e9e4f0;font-size:0.875rem;">{{ result.email }}</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span style="color:#9ca3af;font-size:0.875rem;">Time:</span>
+            <span style="color:#e9e4f0;font-size:0.875rem;">{{ result.time }}</span>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="scan-result-box" style="background:rgba(239,68,68,0.12);border:2px solid #ef4444;border-radius:16px;">
+        <div class="text-center mb-3">
+          <div style="font-size:3rem;">❌</div>
+        </div>
+        <h5 class="text-center" style="color:#fca5a5;font-family:'Syne',sans-serif;">Verification Failed</h5>
+        <p class="text-center mb-0" style="color:#fca5a5;">{{ result.message }}</p>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="card mt-4 fade-in-up delay-2" style="background:rgba(91,33,182,0.1);border-color:rgba(91,33,182,0.3);">
+      <div class="card-body p-3">
+        <p class="mb-2 small fw-600" style="color:#a78bfa;"><i class="bi bi-info-circle me-1"></i>Scanner Tips</p>
+        <ul class="mb-0 small" style="color:#9ca3af;padding-left:1.2rem;">
+          <li>Copy the ticket ID from the attendee's QR code screen</li>
+          <li>Each ticket can only be used once</li>
+          <li>Verified tickets are marked as checked-in instantly</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

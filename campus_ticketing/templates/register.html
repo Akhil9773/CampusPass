@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block title %}Register — CampusPass{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="text-center mb-4 fade-in-up">
+      <div style="font-size:3.5rem;">🎓</div>
+      <h2 class="section-title mt-2">Create Account</h2>
+      <p style="color:#9ca3af">Join thousands of students on CampusPass</p>
+    </div>
+
+    <div class="card fade-in-up delay-1">
+      <div class="card-body p-4">
+        <form method="post" action="/register" novalidate>
+          <div class="mb-3">
+            <label class="form-label"><i class="bi bi-person me-1"></i>Full Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Jane Smith" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label"><i class="bi bi-envelope me-1"></i>Email Address</label>
+            <input type="email" name="email" class="form-control" placeholder="jane@university.edu" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label"><i class="bi bi-lock me-1"></i>Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Create a strong password" required>
+          </div>
+          <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="bi bi-person-plus-fill me-2"></i>Create My Account
+            </button>
+          </div>
+          <p class="text-center mb-0" style="color:#9ca3af;font-size:0.9rem;">
+            Already have an account? <a href="/login" class="text-accent fw-600">Sign In</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-center mt-4 fade-in-up delay-2">
+      <small style="color:#6b7280">
+        <i class="bi bi-shield-check text-success me-1"></i>
+        Your data is safe. We never share your information.
+      </small>
+    </div>
+  </div>
+</div>
+{% endblock %}
